@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Controllers\Controller;
+use App\Models\Mahasiswa;
+use Illuminate\Http\Request;
+
+class MahasiswaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        $data_mhs = Mahasiswa::all();
+        return view('mahasiswa.index', compact('data_mhs'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        return view('mahasiswa.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $nama = $request->input('nama');
+        return "Mahasiswa bernama <b>$nama</b> berhasil ditambahkan!";
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        return "Menampilkan detail mahasiswa dengan ID: $id";
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(string $id)
+    {
+        return "Form edit mahasiswa dengan ID: $id";
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, string $id)
+    {
+        return "Update mahasiswa dengan ID: $id";
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(string $id)
+    {
+        return "Hapus mahasiswa dengan ID: $id";
+    }
+
+     public function test()
+    {
+        //coba akses {URL}/mahasiswa/test
+        //harusnya error, karena bukan function default yg di create berdasarkan command ...--resource
+        return "Test function";
+    }
+}
